@@ -1,0 +1,14 @@
+# Ignore all files with these extensions
+*.jpg
+*.pdf
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Project Specific Folders
+uploads/
+processed/

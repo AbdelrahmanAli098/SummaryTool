@@ -1,0 +1,12 @@
+.env
+.env.*
+.env*/
+.env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/uploads/
+data/processed/
+.git
+.vscode
