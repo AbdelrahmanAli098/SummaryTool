@@ -1,18 +1,23 @@
-# Summarization Tool ✨
+# Summarization Tool 
 
 A FastAPI-based tool to extract text from uploaded PDFs (via EasyOCR), clean the OCR output, and produce a summarized version using a BART model from Hugging Face Transformers.
 
 ---
 
-## Features ✅
+## Features 
 - Upload PDFs (or images) and run OCR to extract text
 - Clean OCR noise (page numbers, extra blank lines)
 - Summarize long documents by chunking and using `facebook/bart-large-cnn`
 - Background processing for uploads (task-based API) and a simple status endpoint
+- Dockerized Fully containerized for easy deployment.
 
 ---
-
-## Project layout 🔧
+## Tech Stack
+- **Backend:** FastAPI (Python)
+- **AI/ML:** EasyOCR, HuggingFace Transformers (BART)
+- **DevOps:** Docker
+---
+## Project layout 
 
 ```
 app/
@@ -30,13 +35,13 @@ README.md
 
 ---
 
-## API Endpoints 📡
+## API Endpoints 
 - `POST /upload-pdf/` — upload file (multipart/form-data `file`), returns `task_id` and saved name (202)
 - `GET /status/{task_id}` — get current task status (`pending`, `processing`, `completed`, `failed`)
 
 ---
 
-## Configuration ⚙️
+## Configuration 
 Settings are handled by `app.core.config`. Key variables include:
 
 - `APP_NAME` — application name
@@ -51,7 +56,7 @@ Settings are handled by `app.core.config`. Key variables include:
 
 ---
 
-## Notes & Troubleshooting 🛠️
+## Notes & Troubleshooting 
 - The BART model (`facebook/bart-large-cnn`) and tokenizer are loaded at import time in `app/Summarization/bart.py` — expect a longer cold-start while weights are downloaded.
 - `easyocr` + `torch` may require a CUDA-enabled installation to use GPU; the code falls back to CPU automatically.
 - If OCR output or summarization seems to miss content, run the pipeline locally in a controlled venv and add missing dependencies if needed.
